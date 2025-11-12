@@ -1,0 +1,207 @@
+PRG 01
+import numpy as np 
+arr = np.array( [[ 1, 2, 3], [ 4, 2, 5]] )
+print("Array is of type: ", type(arr))
+print("No. of dimensions: ", arr.ndim)
+print("Shape of array: ", arr.shape)
+print("Size of array: ", arr.size)
+print("Array stores elements of type: ", arr.dtype)
+
+
+PRG 02
+import numpy as np
+a=np.array([1,2,3,4,5])
+print("a :",a)
+sum=np.sum(a)
+print("sum :",sum)
+product=np.prod(a)
+print("product :",product)
+mean=np.mean(a)
+print("mean :",mean)
+standard_deviation=np.std(a)
+print("standard_deviation :",standard_deviation)
+variance=np.var(a)
+print("variance :",variance)
+minimum=np.min(a)
+print("minimum value :",minimum)
+maximum=np.max(a)
+print("maximum value :",maximum)
+minimum_index=np.argmin(a)
+print("minimum index :",minimum_index)
+maximum_index=np.argmax(a)
+print("maximum-index :",maximum_index)
+median=np.median(a)
+print("median :",median)
+
+
+
+PRG 03
+import numpy as np
+vector1=np.array([1,2,3,4,5])
+vector2=np.array([10,20,30,40,50])
+addition=vector1+vector2
+subtraction=vector1-vector2
+multiplication=vector1*vector2
+division=vector2/vector1
+power=vector1**2
+dot_product=np.dot (vector1,vector2)
+print("Vector1:", vector1)
+print("Vector2:", vector2)
+print("Addition:", addition)
+print("Subtraction:", subtraction)
+print("Multiplication:", multiplication)
+print("Division:", division)
+print("Power(vector1 squared):", power)
+print("Dot_product:", dot_product)
+
+
+PRG 04
+import pandas as pd
+import numpy as np
+data = pd.DataFrame([ [9, 4, 8, 9],
+[8, 10, 7, 6],
+[7, 6, 8, 5]],
+columns=['Maths', 'English','Science', 'History'])
+print(data.agg(['sum', 'min', 'max']))
+m=lambda x:x+10
+print ("The value of lambda is:", m(5))
+print ("the square of the column is:")
+print(list(map(lambda x:x*x ,data['Maths'])))
+a=list(filter(lambda x:x%2,data['Maths']))
+print ("the result of the filter function is:", a)
+from functools import reduce
+b=reduce(lambda x,y:x+y, data['Science'])
+print ("The output of the reduce is:", b)
+
+
+PRG 05
+import pandas as pd
+df = pd.DataFrame([[9, 4, 8, 9], [8, 10, 7, 6], [7, 6, 8, 5]], 
+                columns=['Maths', 'English', 'Science', 'History'])
+print(df)
+df.agg(['sum', 'min', 'max','mean','median','std','count','size',])
+
+
+PRG 06
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+df=pd.read_csv('mtcars.csv')
+print(df.head(5))
+
+print(plt.hist(x=df['mpg']))
+
+print(plt.scatter(x='wt',y='mpg',data=df))
+
+print(df['am'].value_counts().plot(kind='bar'))
+
+print(sns.boxplot(df['mpg']))
+
+print(df['mpg'].min())
+
+print(df['mpg'].max())
+
+print(df['mpg'].quantile([.1, .25, .5, .75]))
+
+
+
+PRG 07
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+data=pd.read_csv('Titanic.csv')
+data.head()
+
+sns.heatmap (data.isna())
+g=sns.histplot (x='sex', data=data)
+
+g=sns.countplot (x='embarked', hue='pclass', data=data)
+
+def add_family (data):
+    data ['family_size']=data['sibsp']+data['parch']+1
+    return data
+data=add_family (data)
+data.head(10)
+
+data.info()
+
+data.describe()
+
+
+
+PRG 08
+import pandas as pd
+import seaborn as sns
+df=pd.read_csv("Cars.csv")
+print(df.head())
+
+print(df.isna().sum())
+sns.heatmap(df.isna())
+
+df['Age']. fillna(df['Age']. mean(),inplace=True)
+df['Embarked'].fillna(df['Embarked'].mode()[0],inplace=True)
+df.drop(['Cabin'], axis=1, inplace=True)
+df.drop(df[(df['Name']=="Braund, Mr. Owen Harris")].index,inplace=True)
+df.drop(df[(df['PassengerId']==5)].index,inplace=True)
+print(df.isna().sum())
+sns.heatmap(df.isna())
+
+
+
+PRG 09
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+data=pd.read_csv("outliers.csv")
+print(data.head(5))
+
+c=data['Age'].mean()
+data=['Age'].fillna(c,inplace=True)
+print(c)
+a=data['Height'].mean()
+data['Height'].fillna(a,inplace=True)
+print(a)
+b=data['Weight'].mean()
+data['Weight'].fillna(b,inplace=True)
+print(b)
+data.info()
+data['Weight'].skew()
+sns.boxplot(data['Weight'])
+q1=data['Weight'].quantile(0.25)
+q3=data['Weight'].quantile(0.75)
+IQR=q3-q1
+lower=q1-(1.5*IQR)
+upper=q3+(1.5*IQR)
+data['Weight']=np.where(data['Weight']>upper,upper,np.where(data['Weight']<lower,lower,data['Weight']))
+sns.boxplot(data['Weight'])
+data['Weight'].skew()
+
+
+
+
+PRG 10
+import pandas as pd
+import numpy as np
+df=pd.read_csv("CIE.csv")
+print(df.info ())
+x=df['CIE'].values.reshape(-1,1)
+y=df['SEE'].values.reshape(-1,1)
+from sklearn.model_selection import train_test_split
+x_train, x_test,y_train,y_test=train_test_split(x,y,random_state=0)
+from sklearn.linear_model import LinearRegression
+lm=LinearRegression()
+lm.fit(x_train,y_train)
+y_pred=lm.predict(x_test)
+from sklearn.metrics import mean_squared_error,mean_absolute_error,r2_score
+g=y_test.reshape(21,)
+h=y_pred.reshape(21,)
+print("MAE--->",mean_absolute_error(g,h))
+print("MSE--->",mean_squared_error(g,h))
+print("score--->",r2_score(g,h))
+print (" RMSE--->",np.sqrt(mean_squared_error(g,h)))
+import matplotlib.pyplot as plt
+plt.scatter(x_train, y_train,color='g')
+plt.plot(x_test, y_pred,color='k')
+plt.show()
